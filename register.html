@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>MLBB Hero Vault - Create Account</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at 20% 50%,
+            #32126b,
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 80% 50%,
+            #571078,
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #070519,
+            #12082b,
+            #08051a
+        );
+
+    color: white;
+
+}
+
+
+/* CARD */
+
+.register-card {
+
+    width: 520px;
+
+    padding: 45px 55px;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(17, 10, 42, .98),
+            rgba(9, 5, 25, .98)
+        );
+
+    border: 1px solid #a947ff;
+
+    box-shadow:
+        0 0 40px
+        rgba(137, 42, 255, .45);
+
+}
+
+
+/* LOGO */
+
+.mlbb-logo {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+}
+
+.mlbb-icon {
+
+    font-size: 45px;
+
+    color: #ffd86b;
+
+    text-shadow:
+        0 0 15px #ffd86b;
+
+}
+
+.mlbb-name {
+
+    color: #f8d879;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    margin-top: 5px;
+
+}
+
+.mlbb-sub {
+
+    color: #d6ad52;
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+
+}
+
+
+/* TITLE */
+
+h1 {
+
+    text-align: center;
+
+    font-size: 30px;
+
+    font-style: italic;
+
+    margin-bottom: 8px;
+
+    text-shadow:
+        0 0 15px #a947ff;
+
+}
+
+.subtitle {
+
+    text-align: center;
+
+    color: #aaa2b8;
+
+    font-size: 14px;
+
+    margin-bottom: 30px;
+
+}
+
+
+/* INPUT */
+
+.input-group {
+
+    margin-bottom: 17px;
+
+}
+
+.input-group label {
+
+    display: block;
+
+    font-size: 13px;
+
+    color: #d9d2e0;
+
+    margin-bottom: 8px;
+
+}
+
+.input-group input {
+
+    width: 100%;
+
+    height: 52px;
+
+    padding: 0 16px;
+
+    border-radius: 11px;
+
+    border: 1px solid #573d72;
+
+    outline: none;
+
+    background: #130c27;
+
+    color: white;
+
+}
+
+.input-group input:focus {
+
+    border-color: #c04cff;
+
+    box-shadow:
+        0 0 12px
+        rgba(177, 63, 255, .3);
+
+}
+
+
+/* BUTTON */
+
+.register-button {
+
+    width: 100%;
+
+    height: 55px;
+
+    margin-top: 10px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    color: white;
+
+    font-weight: bold;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            90deg,
+            #a62cff,
+            #e047f5
+        );
+
+    box-shadow:
+        0 0 20px
+        rgba(193, 51, 255, .35);
+
+}
+
+.register-button:hover {
+
+    box-shadow:
+        0 0 30px
+        rgba(193, 51, 255, .7);
+
+}
+
+
+/* LINKS */
+
+.login-link {
+
+    display: block;
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    color: #df5cff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+}
+
+.login-link:hover {
+
+    color: white;
+
+}
+
+
+.home-link {
+
+    display: block;
+
+    text-align: center;
+
+    margin-top: 15px;
+
+    color: #777;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+}
+
+.home-link:hover {
+
+    color: white;
+
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .register-card {
+
+        width: 100%;
+
+        padding: 35px 25px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="register-card">
+
+
+    <!-- MLBB STYLE LOGO -->
+
+    <div class="mlbb-logo">
+
+        <div class="mlbb-icon">
+            ⚔️
+        </div>
+
+        <div class="mlbb-name">
+            MOBILE LEGENDS
+        </div>
+
+        <div class="mlbb-sub">
+            BANG BANG
+        </div>
+
+    </div>
+
+
+    <h1>
+        CREATE ACCOUNT
+    </h1>
+
+
+    <p class="subtitle">
+        Join the MLBB Hero Vault
+    </p>
+
+
+    <form id="registerForm">
+
+
+        <!-- USERNAME -->
+
+        <div class="input-group">
+
+            <label>
+                Username
+            </label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Choose a username"
+                required
+            >
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="input-group">
+
+            <label>
+                Email
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="input-group">
+
+            <label>
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Create a password"
+                required
+            >
+
+        </div>
+
+
+        <!-- CONFIRM -->
+
+        <div class="input-group">
+
+            <label>
+                Confirm Password
+            </label>
+
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm your password"
+                required
+            >
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="register-button"
+        >
+            CREATE ACCOUNT →
+        </button>
+
+
+    </form>
+
+
+    <a
+        href="login.html"
+        class="login-link"
+    >
+        Already have an account? Login
+    </a>
+
+
+    <a
+        href="index.html"
+        class="home-link"
+    >
+        ← Back to Home
+    </a>
+
+
+</div>
+
+
+<script>
+
+document
+.getElementById("registerForm")
+.addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const password =
+            document.getElementById(
+                "password"
+            ).value;
+
+        const confirmPassword =
+            document.getElementById(
+                "confirmPassword"
+            ).value;
+
+        const username =
+            document.getElementById(
+                "username"
+            ).value;
+
+
+        if (
+            password !==
+            confirmPassword
+        ) {
+
+            alert(
+                "Passwords do not match!"
+            );
+
+            return;
+
+        }
+
+
+        alert(
+            "Account created for "
+            + username
+            + "!"
+        );
+
+
+        // Send user to login page
+
+        window.location.href =
+            "index.html";
+
+    }
+);
+
+</script>
+
+</body>
+</html> 

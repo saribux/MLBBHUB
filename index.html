@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MLBB Hero Vault - Login</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(130, 30, 220, .35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(220, 40, 255, .25),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #050316,
+            #110625,
+            #050316
+        );
+}
+
+
+/* =========================
+   LOGIN BOX
+========================= */
+
+.login-container {
+    width: 420px;
+
+    padding: 40px;
+
+    border: 1px solid #d83cff;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(38, 15, 70, .96),
+            rgba(8, 4, 25, .98)
+        );
+
+    box-shadow:
+        0 0 30px rgba(215, 53, 255, .35);
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo-icon {
+    width: 70px;
+    height: 70px;
+
+    margin: auto;
+    margin-bottom: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    font-size: 34px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #922cff,
+            #ed45ef
+        );
+
+    border: 1px solid #f45cff;
+
+    box-shadow:
+        0 0 25px rgba(225, 55, 255, .55);
+}
+
+.logo h1 {
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+.logo p {
+    margin-top: 9px;
+
+    color: #aaa0b7;
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   INPUTS
+========================= */
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #d9cce5;
+
+    font-size: 13px;
+}
+
+.input-group input {
+    width: 100%;
+
+    height: 48px;
+
+    padding: 0 15px;
+
+    border-radius: 9px;
+
+    border: 1px solid #573477;
+
+    outline: none;
+
+    background: #0e0725;
+
+    color: white;
+
+    font-size: 14px;
+}
+
+.input-group input:focus {
+    border-color: #e247ff;
+
+    box-shadow:
+        0 0 12px rgba(218, 63, 255, .25);
+}
+
+
+/* =========================
+   LOGIN OPTIONS
+========================= */
+
+.login-options {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin: 5px 0 20px;
+
+    color: #aaa0b7;
+
+    font-size: 12px;
+}
+
+.login-options label {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+}
+
+.login-options input {
+    accent-color: #d83cff;
+}
+
+.login-options a {
+    color: #e253ff;
+
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.login-options a:hover {
+    color: #ff7aff;
+
+    text-decoration: underline;
+}
+
+
+/* =========================
+   LOGIN BUTTON
+========================= */
+
+.login-button {
+    width: 100%;
+
+    height: 50px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #a82cff,
+            #e247ef
+        );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 18px rgba(215, 53, 255, .35);
+
+    transition: .25s;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 28px rgba(215, 53, 255, .6);
+}
+
+
+/* =========================
+   CREATE ACCOUNT
+========================= */
+
+.create-account {
+    text-align: center;
+
+    margin-top: 22px;
+
+    color: #aaa0b7;
+
+    font-size: 13px;
+}
+
+.create-account a {
+    color: #e253ff;
+
+    text-decoration: none;
+
+    margin-left: 5px;
+}
+
+.create-account a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==================================================
+   FORGOT PASSWORD MODAL
+================================================== */
+
+.modal {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        rgba(3, 1, 12, .85);
+
+    backdrop-filter: blur(8px);
+}
+
+
+/* Forgot Box */
+
+.forgot-box {
+    width: 430px;
+
+    padding: 40px;
+
+    text-align: center;
+
+    position: relative;
+
+    border: 1px solid #dc42ff;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #241044,
+            #0b0620
+        );
+
+    box-shadow:
+        0 0 30px rgba(218, 55, 255, .45);
+}
+
+
+/* Close */
+
+.close-button {
+    position: absolute;
+
+    top: 12px;
+    right: 18px;
+
+    border: none;
+
+    background: none;
+
+    color: #aaa0b7;
+
+    font-size: 28px;
+
+    cursor: pointer;
+}
+
+.close-button:hover {
+    color: #ff58ff;
+}
+
+
+/* Forgot Icon */
+
+.forgot-icon {
+    width: 65px;
+    height: 65px;
+
+    margin: auto;
+    margin-bottom: 18px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 17px;
+
+    font-size: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #922cff,
+            #ed45ef
+        );
+
+    border: 1px solid #f35cff;
+
+    box-shadow:
+        0 0 25px rgba(225, 55, 255, .5);
+}
+
+
+/* Forgot Title */
+
+.forgot-box h2 {
+    font-size: 22px;
+
+    margin-bottom: 10px;
+}
+
+.forgot-box p {
+    color: #aaa0b7;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    margin-bottom: 22px;
+}
+
+
+/* Forgot Input */
+
+.forgot-box input[type="email"] {
+    width: 100%;
+
+    height: 48px;
+
+    padding: 0 15px;
+
+    margin-bottom: 14px;
+
+    border-radius: 9px;
+
+    border: 1px solid #573477;
+
+    outline: none;
+
+    background: #0e0725;
+
+    color: white;
+}
+
+.forgot-box input[type="email"]:focus {
+    border-color: #e247ff;
+
+    box-shadow:
+        0 0 12px rgba(218, 63, 255, .25);
+}
+
+
+/* Reset Button */
+
+.reset-button {
+    width: 100%;
+
+    height: 48px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #a82cff,
+            #e247ef
+        );
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+.reset-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 25px rgba(215, 53, 255, .5);
+}
+
+
+/* Reset Message */
+
+.reset-message {
+    display: none;
+
+    margin-top: 15px;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    border: 1px solid #74358a;
+
+    background: rgba(130, 30, 160, .15);
+
+    color: #ed7dff;
+
+    font-size: 12px;
+}
+
+
+/* ==================================================
+   LOADING SCREEN
+================================================== */
+
+#loadingScreen {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 999999;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #241044,
+            #0b0620 50%,
+            #05030e
+        );
+}
+
+
+/* Loading Box */
+
+.loading-box {
+    width: 420px;
+
+    padding: 45px 35px;
+
+    text-align: center;
+
+    border: 1px solid #d63cff;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(38, 15, 70, .96),
+            rgba(8, 4, 25, .98)
+        );
+
+    box-shadow:
+        0 0 30px rgba(215, 53, 255, .45);
+}
+
+
+/* Loading Icon */
+
+.loading-logo {
+    width: 70px;
+    height: 70px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    font-size: 35px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #9b2cff,
+            #ee45ed
+        );
+
+    box-shadow:
+        0 0 25px rgba(225, 55, 255, .6);
+
+    animation: pulse 1.5s infinite;
+}
+
+
+/* Loading Title */
+
+.loading-box h1 {
+    margin-top: 22px;
+
+    font-size: 23px;
+
+    letter-spacing: 1px;
+}
+
+.loading-box p {
+    margin-top: 10px;
+
+    color: #bdb0cf;
+
+    font-size: 13px;
+}
+
+
+/* Loading Bar */
+
+.loading-bar {
+    width: 100%;
+
+    height: 8px;
+
+    margin-top: 28px;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    background: #211334;
+
+    border: 1px solid #4c2868;
+}
+
+.loading-progress {
+    height: 100%;
+
+    width: 0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #9c2cff,
+            #e936ff,
+            #ff72ff
+        );
+
+    box-shadow:
+        0 0 12px #dc43ff;
+
+    animation:
+        loadingProgress 5s linear forwards;
+}
+
+.loading-text {
+    margin-top: 15px;
+
+    color: #e252ff;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes loadingProgress {
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+
+        box-shadow:
+            0 0 20px rgba(225, 55, 255, .4);
+    }
+
+    50% {
+        transform: scale(1.06);
+
+        box-shadow:
+            0 0 35px rgba(225, 55, 255, .8);
+    }
+
+    100% {
+        transform: scale(1);
+
+        box-shadow:
+            0 0 20px rgba(225, 55, 255, .4);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 500px) {
+
+    .login-container,
+    .forgot-box,
+    .loading-box {
+        width: 90%;
+
+        padding: 30px 22px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     LOGIN
+================================================== -->
+
+<div class="login-container">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            ⚔️
+        </div>
+
+        <h1>
+            MLBB HERO VAULT
+        </h1>
+
+        <p>
+            YOUR HEROES • YOUR STYLE • YOUR BATTLE
+        </p>
+
+    </div>
+
+
+    <form id="loginForm">
+
+        <div class="input-group">
+
+            <label>
+                Username or Email
+            </label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your username or email"
+                required
+            >
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+        </div>
+
+
+        <div class="login-options">
+
+            <label>
+
+                <input type="checkbox">
+
+                Remember Me
+
+            </label>
+
+
+            <a
+                href="#"
+                onclick="openForgotPassword(event)">
+
+                Forgot Password?
+
+            </a>
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="login-button">
+
+            LOGIN →
+
+        </button>
+
+    </form>
+
+
+    <div class="create-account">
+
+        Don't have an account?
+
+        <a href="register.html">
+            Create Account
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     FORGOT PASSWORD
+================================================== -->
+
+<div
+    id="forgotPasswordModal"
+    class="modal">
+
+    <div class="forgot-box">
+
+
+        <button
+            class="close-button"
+            onclick="closeForgotPassword()">
+
+            ×
+
+        </button>
+
+
+        <div class="forgot-icon">
+            🔐
+        </div>
+
+
+        <h2>
+            FORGOT PASSWORD?
+        </h2>
+
+
+        <p>
+            Enter your registered email address
+            to recover your account.
+        </p>
+
+
+        <form id="forgotPasswordForm">
+
+            <input
+                type="email"
+                id="forgotEmail"
+                placeholder="Enter your email address"
+                required
+            >
+
+
+            <button
+                type="submit"
+                class="reset-button">
+
+                SEND RESET LINK →
+
+            </button>
+
+        </form>
+
+
+        <div
+            id="resetMessage"
+            class="reset-message">
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     LOADING SCREEN
+================================================== -->
+
+<div id="loadingScreen">
+
+    <div class="loading-box">
+
+        <div class="loading-logo">
+            ⚔️
+        </div>
+
+
+        <h1>
+            MLBB HERO VAULT
+        </h1>
+
+
+        <p>
+            Preparing your Hero Vault...
+        </p>
+
+
+        <div class="loading-bar">
+
+            <div class="loading-progress"></div>
+
+        </div>
+
+
+        <div class="loading-text">
+            LOADING...
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ==================================================
+   LOGIN
+================================================== */
+
+document
+.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    const username =
+        document
+        .getElementById("username")
+        .value
+        .trim();
+
+
+    const password =
+        document
+        .getElementById("password")
+        .value
+        .trim();
+
+
+    if (
+        username === "" ||
+        password === ""
+    ) {
+
+        alert(
+            "Please enter your username and password."
+        );
+
+        return;
+
+    }
+
+
+    /* Show loading */
+
+    document
+    .getElementById("loadingScreen")
+    .style
+    .display = "flex";
+
+
+    /* Wait 5 seconds */
+
+    setTimeout(function() {
+
+        window.location.href =
+            "site.html";
+
+    }, 5000);
+
+});
+
+
+/* ==================================================
+   FORGOT PASSWORD
+================================================== */
+
+function openForgotPassword(event) {
+
+    event.preventDefault();
+
+    document
+    .getElementById("forgotPasswordModal")
+    .style
+    .display = "flex";
+
+}
+
+
+function closeForgotPassword() {
+
+    document
+    .getElementById("forgotPasswordModal")
+    .style
+    .display = "none";
+
+}
+
+
+/* ==================================================
+   RESET PASSWORD
+================================================== */
+
+document
+.getElementById("forgotPasswordForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    const email =
+        document
+        .getElementById("forgotEmail")
+        .value
+        .trim();
+
+
+    if (email === "") {
+        return;
+    }
+
+
+    const message =
+        document
+        .getElementById("resetMessage");
+
+
+    message.style.display = "block";
+
+
+    message.innerHTML =
+        "✓ Reset instructions have been sent to <b>"
+        + email +
+        "</b>";
+
+});
+
+</script>
+
+</body>
+</html>
